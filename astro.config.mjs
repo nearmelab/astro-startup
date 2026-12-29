@@ -9,11 +9,18 @@ import basicSsl from '@vitejs/plugin-basic-ssl';
 import AutoImport from 'unplugin-auto-import/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import Icons from 'unplugin-icons/vite'
+import { build } from 'astro';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://nearmelab.digital',
-   adapter: cloudflare(),
+   adapter: cloudflare(
+  //   {
+  //   imageService: {
+  //     build: 'cloudflare-binding', runtime: 'passthrough'
+  //   }
+  // }
+),
   image: {
     domains: ['picsum.photos'],
   },
@@ -58,5 +65,11 @@ export default defineConfig({
         ],
       })
     ],
+    optimizeDeps: {
+      entries: [
+        'src/**/*.{ts,tsx,js,jsx}',
+        '!src/**/*.astro',
+      ],
+    },
   },
 });

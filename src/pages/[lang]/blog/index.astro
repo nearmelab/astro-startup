@@ -12,8 +12,8 @@ const { lang } = Astro.params;
 const t = useTranslations(lang);
 
 // Correctly point to the content directory
-const enPosts = await Astro.glob('../../../content/blog/en/*.mdx');
-const arPosts = await Astro.glob('../../../content/blog/ar/*.mdx');
+    const enPosts = Object.values(import.meta.glob('../../../content/blog/en/*.mdx', { eager: true}));
+    const arPosts = Object.values(import.meta.glob('../../../content/blog/ar/*.mdx', { eager: true}));
 const allPosts = lang === 'ar' ? arPosts : enPosts;
 
 const posts = allPosts.map(post => ({

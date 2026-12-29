@@ -7,8 +7,8 @@ import Comments from '@/components/Comments.tsx';
 
 
 export async function getStaticPaths() {
-    const enPosts = await Astro.glob('../../../content/blog/en/*.mdx');
-    const arPosts = await Astro.glob('../../../content/blog/ar/*.mdx');
+    const enPosts = Object.values(import.meta.glob('../../../content/blog/en/*.mdx', { eager: true}));
+    const arPosts = Object.values(import.meta.glob('../../../content/blog/ar/*.mdx', { eager: true}));
     const paths = [];
 
     for (const post of enPosts) {
