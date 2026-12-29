@@ -14,11 +14,11 @@ import Icons from 'unplugin-icons/vite'
 export default defineConfig({
   site: 'https://nearmelab.digital',
    adapter: cloudflare(
-  //   {
-  //   imageService: {
-  //     build: 'cloudflare-binding', runtime: 'passthrough'
-  //   }
-  // }
+    {
+    imageService: {
+      build: 'cloudflare-binding', runtime: 'passthrough'
+    }
+  }
 ),
   image: {
     domains: ['picsum.photos'],
